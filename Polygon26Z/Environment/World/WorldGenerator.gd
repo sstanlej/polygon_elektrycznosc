@@ -11,8 +11,7 @@ class_name WorldGenerator extends Node
 @export var load_radius: int = 1
 
 @export_group("Environment Spawning")
-@export var rock_scenes: Array[PackedScene] = []
-@export_range(0.0, 1.0) var rock_spawn_chance: float = 0.04
+@export var spawn_rules: Array[EnvironmentSpawnRule] = []
 
 @export_group("TileSet Data")
 @export var ground_source_id: int = 1
@@ -77,24 +76,41 @@ func generate_chunk(chunk_coords: Vector2i) -> void:
 	populate_chunk_environment(chunk_coords)
 
 func populate_chunk_environment(chunk_coords: Vector2i) -> void:
-	if rock_scenes.is_empty() or not entities_container:
+	if spawn_rules.is_empty() or not entities_container:
 		return
 
+	for rule in spawn_rules:
+		if rule and rule.is_valid():
+			_populate_rule_in_chunk(chunk_coords, rule)
+
+func _populate_rule_in_chunk(chunk_coords: Vector2i, rule: EnvironmentSpawnRule) -> void:
 	var start_x: int = chunk_coords.x * chunk_size
 	var start_y: int = chunk_coords.y * chunk_size
 
 	for x in range(start_x, start_x + chunk_size):
 		for y in range(start_y, start_y + chunk_size):
-			if randf() < rock_spawn_chance:
-				var cell := Vector2i(x, y)
-				var rock_scene: PackedScene = rock_scenes.pick_random()
-				var rock_instance := rock_scene.instantiate() as EnvironmentObject
-				if not rock_instance:
-					continue
+			var cell := Vector2i(x, y)
+			if not grid_manager.can_place_environment_object(cell, Vector2i.ONE):
+				continue
+			if not rule.should_spawn_at(cell):
+				continue
 
-				if grid_manager.can_place_environment_object(cell, rock_instance.footprint_size):
-					entities_container.add_child(rock_instance)
-					rock_instance.setup(grid_manager, cell)
-					grid_manager.register_environment_object(rock_instance, cell)
-				else:
-					rock_instance.queue_free()
+			_try_spawn_object(rule.pick_random_scene(), cell)
+
+func _try_spawn_object(scene: PackedScene, cell: Vector2i) -> void:
+	if not scene:
+		return
+
+	var node: Node = scene.instantiate()
+	var env_object := node as EnvironmentObject
+	if not env_object:
+		push_warning("WorldGenerator: Scene '%s' root is not an EnvironmentObject." % scene.resource_path)
+		node.queue_free()
+		return
+
+	if grid_manager.can_place_environment_object(cell, env_object.footprint_size):
+		entities_container.add_child(env_object)
+		env_object.setup(grid_manager, cell)
+		grid_manager.register_environment_object(env_object, cell)
+	else:
+		env_object.queue_free()
