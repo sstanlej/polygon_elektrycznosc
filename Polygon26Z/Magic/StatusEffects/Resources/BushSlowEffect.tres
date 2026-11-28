@@ -13,5 +13,7 @@ metadata/_custom_type_script = "uid://nkkse5kds5mg"
 script = ExtResource("2_y3vh5")
 id = "bush_slow"
 duration = 0.25
+has_tint = true
+tint_color = Color(0.20873064, 0.4948141, 0.14710349, 1)
 behaviors = Array[ExtResource("1_lbkbv")]([SubResource("Resource_0ex3p")])
 metadata/_custom_type_script = "uid://btvt3hytq727s"

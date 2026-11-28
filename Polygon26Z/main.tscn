@@ -8,8 +8,9 @@
 [ext_resource type="Script" uid="uid://de5fxv6harjul" path="res://Environment/World/WorldGenerator.gd" id="6_5vw27"]
 [ext_resource type="Script" uid="uid://cpfi0fp6j7d6r" path="res://Entities/Camera/Scripts/CameraMovement.gd" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://g57mubwyy04j" path="res://UI/GameOverlay/HUD/HUDManager.gd" id="6_272bh"]
-[ext_resource type="Script" path="res://Environment/World/EnvironmentSpawnRule.gd" id="7_spawn_rule_script"]
-[ext_resource type="Resource" path="res://Environment/World/SpawnRules/SmallRocksSpawnRule.tres" id="8_small_rocks_rule"]
+[ext_resource type="Script" uid="uid://ck4iog3a1mq1d" path="res://Environment/World/EnvironmentSpawnRule.gd" id="7_spawn_rule_script"]
+[ext_resource type="Resource" uid="uid://cybj081eurua1" path="res://Environment/World/SpawnRules/SmallRocksSpawnRule.tres" id="8_small_rocks_rule"]
+[ext_resource type="Resource" uid="uid://cn45sfhhv6ebf" path="res://Environment/World/SpawnRules/BushesSpawnRule.tres" id="9_efxa6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_272bh"]
 texture = ExtResource("2_7mycd")
@@ -86,7 +87,7 @@ overlay_layer = NodePath("../OverlayLayer")
 grid_manager = NodePath("../GridManager")
 entities_container = NodePath("../EntitiesYSort")
 chunk_size = 16
-spawn_rules = Array[ExtResource("7_spawn_rule_script")]([ExtResource("8_small_rocks_rule")])
+spawn_rules = Array[ExtResource("7_spawn_rule_script")]([ExtResource("8_small_rocks_rule"), ExtResource("9_efxa6")])
 
 [node name="CameraFrame" type="Node2D" parent="." unique_id=475805083]
 script = ExtResource("6_7mycd")

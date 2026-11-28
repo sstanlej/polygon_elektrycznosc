@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EnvironmentSpawnRule" format=3 uid="uid://cn45sfhhv6ebf"]
+
+[ext_resource type="Script" uid="uid://ck4iog3a1mq1d" path="res://Environment/World/EnvironmentSpawnRule.gd" id="1_vejt2"]
+[ext_resource type="PackedScene" uid="uid://wurt3bp8hy61" path="res://Environment/Objects/Scenes/Bushes/BushBase.tscn" id="1_xgi31"]
+
+[resource]
+script = ExtResource("1_vejt2")
+scenes = Array[PackedScene]([ExtResource("1_xgi31")])
+metadata/_custom_type_script = "uid://ck4iog3a1mq1d"
