@@ -3,6 +3,7 @@ class_name EnvironmentObject extends Node2D
 @export_group("Grid & Physics")
 @export var footprint_size: Vector2i = Vector2i(1, 1)
 @export var blocks_movement: bool = true
+@export var blocks_spells: bool = true
 @export var max_pixel_offset: float = 24.0
 
 @export_group("Destructibility")

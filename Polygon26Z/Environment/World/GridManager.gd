@@ -48,12 +48,18 @@ func update_astar_region(center_chunk: Vector2i, chunk_size: int, load_radius: i
 				astar.set_point_solid(coords, true)
 
 	for coords in environment_objects:
-		if astar.is_in_boundsv(coords):
-			var env_obj: EnvironmentObject = environment_objects[coords]
-			if env_obj and env_obj.blocks_movement:
-				astar.set_point_solid(coords, true)
+		if astar.is_in_boundsv(coords) and is_environment_object_blocking(coords):
+			astar.set_point_solid(coords, true)
 	
 	pathfinding_changed.emit()
+
+func is_environment_object_blocking(cell: Vector2i) -> bool:
+	var env_obj: EnvironmentObject = environment_objects.get(cell)
+	return env_obj != null and env_obj.blocks_movement
+
+func is_cell_blocking_spells(cell: Vector2i) -> bool:
+	var env_obj: EnvironmentObject = environment_objects.get(cell)
+	return env_obj != null and env_obj.blocks_spells
 
 func is_effect_blocking(effect: WorldEffect) -> bool:
 	if not effect:
@@ -159,7 +165,7 @@ func try_cast_tile_effect(effect_scene: PackedScene, grid_coords: Vector2i) -> b
 		print("Cannot cast here: invalid ground or wall!")
 		return false
 		
-	if environment_objects.has(grid_coords):
+	if is_cell_blocking_spells(grid_coords):
 		print("Cannot cast here: blocked by environment object!")
 		return false
 	
@@ -202,7 +208,7 @@ func on_world_effect_expired(effect_instance: WorldEffect, grid_coords: Vector2i
 	if active_effects.has(grid_coords):
 		active_effects.erase(grid_coords)
 		
-	if was_blocking and not get_wall(grid_coords):
+	if was_blocking and not get_wall(grid_coords) and not is_environment_object_blocking(grid_coords):
 		set_cell_solid(grid_coords, false)
 		pathfinding_changed.emit()
 		
@@ -228,7 +234,8 @@ func register_environment_object(obj: EnvironmentObject, origin_cell: Vector2i) 
 			environment_objects[cell] = obj
 			if obj.blocks_movement:
 				set_cell_solid(cell, true)
-	pathfinding_changed.emit()
+	if obj.blocks_movement:
+		pathfinding_changed.emit()
 
 func unregister_environment_object(obj: EnvironmentObject) -> void:
 	for cell in obj.occupied_cells:
@@ -238,4 +245,5 @@ func unregister_environment_object(obj: EnvironmentObject) -> void:
 			var effect: WorldEffect = active_effects.get(cell)
 			if not is_effect_blocking(effect):
 				set_cell_solid(cell, false)
-	pathfinding_changed.emit()
+	if obj.blocks_movement:
+		pathfinding_changed.emit()
