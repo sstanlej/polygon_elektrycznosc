@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EffectData" format=3 uid="uid://0x3uns2hbn1g"]
+
+[ext_resource type="Script" uid="uid://dtgylfp0ifu68" path="res://Magic/StatusEffects/Behaviors/EffectBehavior.gd" id="1_lbkbv"]
+[ext_resource type="Script" uid="uid://nkkse5kds5mg" path="res://Magic/StatusEffects/Behaviors/StatModifierBehavior.gd" id="2_17l2o"]
+[ext_resource type="Script" uid="uid://btvt3hytq727s" path="res://Magic/StatusEffects/Common/EffectData.gd" id="2_y3vh5"]
+
+[sub_resource type="Resource" id="Resource_0ex3p"]
+script = ExtResource("2_17l2o")
+modifier = 0.5
+metadata/_custom_type_script = "uid://nkkse5kds5mg"
+
+[resource]
+script = ExtResource("2_y3vh5")
+id = "bush_slow"
+duration = 0.25
+behaviors = Array[ExtResource("1_lbkbv")]([SubResource("Resource_0ex3p")])
+metadata/_custom_type_script = "uid://btvt3hytq727s"
