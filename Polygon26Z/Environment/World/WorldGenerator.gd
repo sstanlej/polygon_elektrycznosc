@@ -70,7 +70,7 @@ func generate_chunk(chunk_coords: Vector2i) -> void:
 			if overlay_layer:
 				overlay_layer.set_cell(cell, overlay_source_id, overlay_atlas_coords)
 
-	# Strefa bezpieczna w chunku (0, 0) - brak losowych obiektów
+	# leave chunk (0, 0) empty
 	if chunk_coords == Vector2i.ZERO:
 		return
 
