@@ -10,7 +10,6 @@ var environment_objects: Dictionary[Vector2i, EnvironmentObject] = {}
 var astar: AStarGrid2D
 
 func _ready() -> void:
-	EventBus.world_effect_casted.connect(on_world_effect_casted)
 	EventBus.world_effect_expired.connect(on_world_effect_expired)
 	active_effects.clear()
 	# removed initialize_astar() method - replaced it with update_astar_region(...) called by world_generator
@@ -173,7 +172,7 @@ func try_cast_tile_effect(effect_scene: PackedScene, grid_coords: Vector2i) -> b
 	if current_tile_effect:
 		return try_mix_effects(effect_scene, grid_coords)
 	
-	on_world_effect_casted(effect_scene, grid_coords)
+	_spawn_world_effect(effect_scene, grid_coords)
 	return true
 
 func try_mix_effects(new_effect_scene: PackedScene, grid_coords: Vector2i) -> bool:
@@ -189,7 +188,7 @@ func try_mix_effects(new_effect_scene: PackedScene, grid_coords: Vector2i) -> bo
 	new_effect.queue_free()
 	return false
 
-func on_world_effect_casted(effect_scene: PackedScene, grid_coords: Vector2i) -> void:
+func _spawn_world_effect(effect_scene: PackedScene, grid_coords: Vector2i) -> void:
 	var effect_instance = effect_scene.instantiate() as WorldEffect
 	effect_instance.global_position = grid_to_world(grid_coords)
 	effect_instance.set_grid_coords(grid_coords)
