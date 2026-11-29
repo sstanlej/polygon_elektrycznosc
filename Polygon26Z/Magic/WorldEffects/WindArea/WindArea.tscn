@@ -9,10 +9,8 @@ size = Vector2(16, 16)
 
 [node name="WindArea" type="Node2D" unique_id=1120302221 node_paths=PackedStringArray("progress_bar", "duration_timer")]
 script = ExtResource("1_s81dj")
-effect_name = "Wind Area"
 progress_bar = NodePath("ProgressBar")
 duration_timer = NodePath("Timer")
-duration = 10.0
 
 [node name="Timer" type="Timer" parent="." unique_id=2042611514]
 wait_time = 5.0

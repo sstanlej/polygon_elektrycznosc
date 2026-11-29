@@ -61,7 +61,7 @@ func is_cell_blocking_spells(cell: Vector2i) -> bool:
 	return env_obj != null and env_obj.blocks_spells
 
 func is_effect_blocking(effect: WorldEffect) -> bool:
-	return effect != null and effect.blocks_movement
+	return effect != null and effect.data != null and effect.data.blocks_movement
 
 func set_cell_solid(cell: Vector2i, solid: bool) -> void:
 	if astar and astar.is_in_boundsv(cell):
@@ -155,8 +155,8 @@ func get_wall(grid_coords: Vector2i) -> bool:
 func get_ground_tile(grid_coords: Vector2i):
 	return ground_layer.get_cell_tile_data(grid_coords)
 
-func try_cast_tile_effect(effect_scene: PackedScene, grid_coords: Vector2i) -> bool:
-	if not effect_scene:
+func try_cast_tile_effect(effect_data: WorldEffectData, grid_coords: Vector2i) -> bool:
+	if not effect_data or not effect_data.scene:
 		return false
 	
 	if not get_ground_tile(grid_coords) or get_wall(grid_coords):
@@ -169,28 +169,27 @@ func try_cast_tile_effect(effect_scene: PackedScene, grid_coords: Vector2i) -> b
 	
 	var current_tile_effect: WorldEffect = get_tile_effect(grid_coords)
 	if current_tile_effect:
-		return try_mix_effects(effect_scene, grid_coords)
+		return try_mix_effects(effect_data, grid_coords)
 	
-	_spawn_world_effect(effect_scene, grid_coords)
+	_spawn_world_effect(effect_data, grid_coords)
 	return true
 
-func try_mix_effects(new_effect_scene: PackedScene, grid_coords: Vector2i) -> bool:
+func try_mix_effects(new_effect_data: WorldEffectData, grid_coords: Vector2i) -> bool:
 	var current_effect: WorldEffect = active_effects.get(grid_coords)
-	var new_effect: WorldEffect = new_effect_scene.instantiate() as WorldEffect
-	print("Trying to place ", new_effect.effect_name, " on ", current_effect.effect_name)
-	if new_effect.effect_name == current_effect.effect_name:
+	if not current_effect or not current_effect.data:
+		return false
+	print("Trying to place ", new_effect_data.display_name, " on ", current_effect.get_display_name())
+	if new_effect_data.id == current_effect.data.id:
 		print("Refreshing original effect!")
 		current_effect.restart()
-		new_effect.queue_free()
 		return true
 	print("Mix failed")
-	new_effect.queue_free()
 	return false
 
-func _spawn_world_effect(effect_scene: PackedScene, grid_coords: Vector2i) -> void:
-	var effect_instance = effect_scene.instantiate() as WorldEffect
+func _spawn_world_effect(effect_data: WorldEffectData, grid_coords: Vector2i) -> void:
+	var effect_instance := effect_data.scene.instantiate() as WorldEffect
 	effect_instance.global_position = grid_to_world(grid_coords)
-	effect_instance.set_grid_coords(grid_coords)
+	effect_instance.setup(effect_data, grid_coords)
 	world_effects_container.add_child(effect_instance)
 	active_effects.set(grid_coords, effect_instance)
 	
@@ -198,7 +197,7 @@ func _spawn_world_effect(effect_scene: PackedScene, grid_coords: Vector2i) -> vo
 		set_cell_solid(grid_coords, true)
 		pathfinding_changed.emit()
 		
-	print(effect_instance.effect_name, " spawned at ", grid_coords)
+	print(effect_instance.get_display_name(), " spawned at ", grid_coords)
 
 func on_world_effect_expired(effect_instance: WorldEffect, grid_coords: Vector2i) -> void:
 	var was_blocking: bool = is_effect_blocking(effect_instance)
@@ -209,7 +208,7 @@ func on_world_effect_expired(effect_instance: WorldEffect, grid_coords: Vector2i
 		set_cell_solid(grid_coords, false)
 		pathfinding_changed.emit()
 		
-	print(effect_instance.effect_name, " expired at ", grid_coords)
+	print(effect_instance.get_display_name(), " expired at ", grid_coords)
 
 
 func can_place_environment_object(origin_cell: Vector2i, footprint: Vector2i) -> bool:

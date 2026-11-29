@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WorldEffectData" format=3]
+
+[ext_resource type="Script" path="res://Magic/WorldEffects/Common/WorldEffectData.gd" id="1_data"]
+[ext_resource type="PackedScene" uid="uid://k2hdid4ew8ev" path="res://Magic/WorldEffects/WaterArea/WaterArea.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"water_area"
+display_name = "Water Area"
+element = 2
+duration = 10.0
+spreadable_by_wind = true
+scene = ExtResource("2_scene")
