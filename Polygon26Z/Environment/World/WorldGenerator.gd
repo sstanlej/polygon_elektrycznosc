@@ -26,7 +26,8 @@ var player: Player
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player")
 	if player and grid_manager:
-		var center_cell := Vector2i(chunk_size / 2, chunk_size / 2)
+		var half_chunk: int = floori(chunk_size * 0.5)
+		var center_cell := Vector2i(half_chunk, half_chunk)
 		player.global_position = grid_manager.grid_to_world(center_cell)
 
 func _process(_delta: float) -> void:
