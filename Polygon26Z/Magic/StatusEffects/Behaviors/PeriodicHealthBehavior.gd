@@ -39,14 +39,10 @@ func _is_valid_target(target: Creature) -> bool:
 	return false
 
 func _apply_health_change(target: Creature) -> void:
-	var health: HealthComponent = target.get_node_or_null("HealthComponent")
-	if not health:
+	if not target.health_component:
 		return
 		
 	if amount < 0:
-		health.take_damage(abs(amount))
+		target.health_component.take_damage(abs(amount))
 	elif amount > 0:
-		if health.has_method("heal"):
-			health.heal(amount)
-		else:
-			health.take_damage(-amount)
+		target.health_component.heal(amount)

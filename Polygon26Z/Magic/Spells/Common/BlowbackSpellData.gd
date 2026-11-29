@@ -29,19 +29,16 @@ func cast(caster: Node2D, target_position: Vector2, grid_manager: GridManager) -
 	
 	var results: Array[Dictionary] = space_state.intersect_shape(query)
 	for result in results:
-		var collider: Object = result.get("collider")
-		if collider is Creature:
-			var movement := collider.get_node_or_null("MovementController") as BaseMovementController
-			if movement:
-				movement.apply_impulse(push_dir * push_force)
-				
-			if whiff_effect:
-				var effects_comp := collider.get_node_or_null("StatusEffectsComponent") as StatusEffectsComponent
-				if effects_comp:
-					effects_comp.add_effect(whiff_effect)
+		var creature := result.get("collider") as Creature
+		if not creature:
+			continue
+		if creature.movement_controller:
+			creature.movement_controller.apply_impulse(push_dir * push_force)
+		if whiff_effect and creature.status_effects_component:
+			creature.status_effects_component.add_effect(whiff_effect)
 
 	var existing_effect: WorldEffect = grid_manager.get_tile_effect(target_cell)
-	if existing_effect and existing_effect.effect_name in ["Fire Area", "Water Area"]:
+	if existing_effect and existing_effect.data and existing_effect.data.spreadable_by_wind:
 		var grid_dir: Vector2i
 		if abs(push_dir.x) > abs(push_dir.y):
 			grid_dir = Vector2i(int(sign(push_dir.x)), 0)
@@ -49,8 +46,6 @@ func cast(caster: Node2D, target_position: Vector2, grid_manager: GridManager) -
 			grid_dir = Vector2i(0, int(sign(push_dir.y)))
 			
 		var neighbor_cell: Vector2i = target_cell + grid_dir
-		if not existing_effect.scene_file_path.is_empty():
-			var effect_scene: PackedScene = load(existing_effect.scene_file_path)
-			grid_manager.try_cast_tile_effect(effect_scene, neighbor_cell)
+		grid_manager.try_cast_tile_effect(existing_effect.data, neighbor_cell)
 
 	return true

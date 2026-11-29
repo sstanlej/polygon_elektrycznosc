@@ -9,11 +9,14 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_6e2ki"]
 radius = 18.0
 
-[node name="Enemy_test" type="CharacterBody2D" unique_id=391801368 node_paths=PackedStringArray("health_bar", "health_component")]
+[node name="Enemy_test" type="CharacterBody2D" unique_id=391801368 node_paths=PackedStringArray("health_bar", "health_component", "movement_controller", "status_effects_component", "sprite")]
 z_index = 10
 script = ExtResource("1_pq40t")
 health_bar = NodePath("HealthBar")
 health_component = NodePath("HealthComponent")
+movement_controller = NodePath("MovementController")
+status_effects_component = NodePath("StatusEffectsComponent")
+sprite = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1094052858]
 texture_filter = 1

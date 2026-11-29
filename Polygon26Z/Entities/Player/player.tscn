@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://xy7y1i3ihpty" path="res://Entities/Common/Scripts/StatusEffectsComponent.gd" id="12_iplt1"]
 [ext_resource type="Resource" uid="uid://doapamk5hddgg" path="res://Magic/Orbs/Resources/WaterOrb.tres" id="12_owvpp"]
 [ext_resource type="Resource" uid="uid://cpj4ltfyc3i4k" path="res://Magic/Orbs/Resources/AirOrb.tres" id="13_xr8lj"]
+[ext_resource type="Script" uid="uid://bvofvthe3tw0q" path="res://Entities/Player/Scripts/OrbsDisplay.gd" id="14_orbs_display"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iplt1"]
 radius = 7.0
@@ -77,9 +78,14 @@ _data = {
 &"Walk": SubResource("Animation_xr8lj")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=584494599 groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=584494599 node_paths=PackedStringArray("health_component", "movement_controller", "status_effects_component", "sprite", "animation_player") groups=["Player"]]
 z_index = 10
 script = ExtResource("1_lu8i8")
+health_component = NodePath("HealthComponent")
+movement_controller = NodePath("MovementController")
+status_effects_component = NodePath("StatusEffectsComponent")
+sprite = NodePath("Sprite2D")
+animation_player = NodePath("AnimationPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1476062981]
 scale = Vector2(0.75, 0.75)
@@ -115,20 +121,15 @@ texture = ExtResource("5_ap3xn")
 script = ExtResource("4_tekja")
 max_health = 10
 
-[node name="OrbsComponent" type="Node2D" parent="." unique_id=1705834887 node_paths=PackedStringArray("slots_container", "orb_generation_timer", "orb_generation_bar", "orb_cast_timer")]
+[node name="OrbsComponent" type="Node2D" parent="." unique_id=1705834887 node_paths=PackedStringArray("orb_generation_timer", "orb_cast_timer")]
 z_index = 20
 position = Vector2(-1, -238)
 script = ExtResource("5_5c2io")
-slots_container = NodePath("SlotsContainer")
-orb_slot = ExtResource("8_ap3xn")
 available_orbs = Array[ExtResource("7_7a1se")]([ExtResource("11_ap3xn"), ExtResource("12_owvpp"), ExtResource("8_lub02"), ExtResource("13_xr8lj")])
-orb_generation_cooldown = 1.0
 orb_generation_timer = NodePath("OrbGenerationTimer")
-orb_generation_bar = NodePath("SlotsContainer/OrbGenerationBar")
-orb_cast_cooldown = 2.0
 orb_cast_timer = NodePath("OrbCastTimer")
 
-[node name="SlotsContainer" type="VBoxContainer" parent="OrbsComponent" unique_id=156811686]
+[node name="SlotsContainer" type="VBoxContainer" parent="OrbsComponent" unique_id=156811686 node_paths=PackedStringArray("orbs_component", "generation_bar")]
 custom_minimum_size = Vector2(64, 0)
 anchors_preset = 7
 anchor_left = 0.5
@@ -142,6 +143,10 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 48
 alignment = 2
+script = ExtResource("14_orbs_display")
+orbs_component = NodePath("..")
+orb_slot_scene = ExtResource("8_ap3xn")
+generation_bar = NodePath("OrbGenerationBar")
 
 [node name="OrbGenerationBar" type="ProgressBar" parent="OrbsComponent/SlotsContainer" unique_id=221622550]
 custom_minimum_size = Vector2(0, 10)

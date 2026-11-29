@@ -6,7 +6,6 @@ signal stat_multiplier_changed(stat_type: StatType, new_multiplier: float)
 
 var active_effects: Array[ActiveEffect] = []
 var target: Creature
-var target_sprite: Sprite2D
 
 # Maps StatType -> { source (Object): multiplier (float) }
 var _stat_modifiers: Dictionary[StatType, Dictionary] = {}
@@ -14,8 +13,6 @@ var _cached_multipliers: Dictionary[StatType, float] = {}
 
 func _ready() -> void:
 	target = get_parent() as Creature
-	if target:
-		target_sprite = target.get_node_or_null("Sprite2D")
 	set_process(false)
 
 func _process(delta: float) -> void:
@@ -117,14 +114,14 @@ func _has_matching_tag(effect_tags: Array[String], tags_to_remove: Array[String]
 	return false
 
 func _update_visual_tint() -> void:
-	if not target_sprite:
+	if not is_instance_valid(target) or not target.sprite:
 		return
 
 	# Use the most recently added effect that defines a tint color
 	for i in range(active_effects.size() - 1, -1, -1):
 		var effect: ActiveEffect = active_effects[i]
 		if effect.data.has_tint:
-			target_sprite.modulate = effect.data.tint_color
+			target.sprite.modulate = effect.data.tint_color
 			return
 
-	target_sprite.modulate = Color.WHITE
+	target.sprite.modulate = Color.WHITE
