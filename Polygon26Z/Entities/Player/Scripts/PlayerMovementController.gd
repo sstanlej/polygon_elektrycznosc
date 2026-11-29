@@ -8,7 +8,7 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	var input_direction: Vector2 = Input.get_vector("Left", "Right", "Up", "Down").normalized()
-	var move_velocity: Vector2 = input_direction * get_current_speed()
+	var move_velocity: Vector2 = input_direction * current_speed
 	
 	body.velocity = move_velocity + external_velocity
 	body.move_and_slide()
