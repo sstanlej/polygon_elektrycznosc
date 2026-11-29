@@ -111,7 +111,8 @@ func _try_spawn_object(scene: PackedScene, cell: Vector2i) -> void:
 
 	if grid_manager.can_place_environment_object(cell, env_object.footprint_size):
 		entities_container.add_child(env_object)
-		env_object.setup(grid_manager, cell)
+		var center_world: Vector2 = grid_manager.get_footprint_center_world(cell, env_object.footprint_size)
+		env_object.setup(center_world, cell)
 		grid_manager.register_environment_object(env_object, cell)
 	else:
 		env_object.queue_free()

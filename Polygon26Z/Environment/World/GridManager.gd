@@ -88,6 +88,11 @@ func grid_to_world(cell: Vector2i) -> Vector2:
 		return Vector2.ZERO
 	return ground_layer.to_global(ground_layer.map_to_local(cell))
 
+func get_footprint_center_world(origin_cell: Vector2i, footprint: Vector2i) -> Vector2:
+	var top_left: Vector2 = grid_to_world(origin_cell)
+	var bottom_right: Vector2 = grid_to_world(origin_cell + footprint - Vector2i.ONE)
+	return (top_left + bottom_right) * 0.5
+
 func get_closest_walkable_neighbor(target_cell: Vector2i, origin_cell: Vector2i) -> Vector2i:
 	var neighbors: Array[Vector2i] = [
 		target_cell + Vector2i.UP,
@@ -232,6 +237,9 @@ func register_environment_object(obj: EnvironmentObject, origin_cell: Vector2i) 
 			environment_objects[cell] = obj
 			if obj.blocks_movement:
 				set_cell_solid(cell, true)
+
+	obj.destroyed.connect(unregister_environment_object)
+
 	if obj.blocks_movement:
 		pathfinding_changed.emit()
 
