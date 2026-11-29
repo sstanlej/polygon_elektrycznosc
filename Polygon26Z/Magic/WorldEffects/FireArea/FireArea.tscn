@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://w4g1ix42w2fk"]
 
 [ext_resource type="Script" uid="uid://1psvn2m7nkoh" path="res://Magic/WorldEffects/Common/WorldEffect.gd" id="1_axt44"]
-[ext_resource type="Texture2D" uid="uid://dbdsfcr1qq3m2" path="res://Magic/WorldEffects/FireArea/fire.png" id="2_aksbv"]
+[ext_resource type="Texture2D" uid="uid://d1g4nk0d2occb" path="res://Magic/WorldEffects/Art/spells.png" id="2_axt44"]
 [ext_resource type="Script" uid="uid://bnw7xuapbuuwd" path="res://Magic/WorldEffects/Common/StatusEffectArea.gd" id="3_tryf3"]
 [ext_resource type="Script" uid="uid://btvt3hytq727s" path="res://Magic/StatusEffects/Common/EffectData.gd" id="4_v7xnh"]
 [ext_resource type="Resource" uid="uid://cn58yfbi3xcp" path="res://Magic/StatusEffects/Resources/BurnEffect.tres" id="5_43xdy"]
@@ -20,8 +20,9 @@ one_shot = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1105459908]
 texture_filter = 1
-scale = Vector2(6, 6)
-texture = ExtResource("2_aksbv")
+texture = ExtResource("2_axt44")
+region_enabled = true
+region_rect = Rect2(288, 192, 96, 96)
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=791356325]
 z_index = 100
