@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cl021e5ed3ehr"
+path="res://.godot/imported/ROBOTS ATTACK.mp3-b5c86d904b97be078f1adb17c93ca493.mp3str"
+
+[deps]
+
+source_file="res://Music/Songs/ROBOTS ATTACK.mp3"
+dest_files=["res://.godot/imported/ROBOTS ATTACK.mp3-b5c86d904b97be078f1adb17c93ca493.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
