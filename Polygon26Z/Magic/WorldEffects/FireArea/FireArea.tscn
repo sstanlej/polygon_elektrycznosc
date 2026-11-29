@@ -6,6 +6,28 @@
 [ext_resource type="Script" uid="uid://btvt3hytq727s" path="res://Magic/StatusEffects/Common/EffectData.gd" id="4_v7xnh"]
 [ext_resource type="Resource" uid="uid://cn58yfbi3xcp" path="res://Magic/StatusEffects/Resources/BurnEffect.tres" id="5_43xdy"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_axt44"]
+atlas = ExtResource("2_axt44")
+region = Rect2(288, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aksbv"]
+atlas = ExtResource("2_axt44")
+region = Rect2(384, 192, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jatxm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axt44")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aksbv")
+}],
+"loop": 1,
+"name": &"active",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ocryv"]
 size = Vector2(16, 16)
 
@@ -18,11 +40,13 @@ duration_timer = NodePath("Timer")
 wait_time = 5.0
 one_shot = true
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1105459908]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1116079301]
 texture_filter = 1
-texture = ExtResource("2_axt44")
-region_enabled = true
-region_rect = Rect2(288, 192, 96, 96)
+sprite_frames = SubResource("SpriteFrames_jatxm")
+animation = &"active"
+autoplay = "active"
+frame = 1
+frame_progress = 0.31150535
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=791356325]
 z_index = 100

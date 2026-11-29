@@ -4,6 +4,35 @@
 [ext_resource type="Texture2D" uid="uid://d1g4nk0d2occb" path="res://Magic/WorldEffects/Art/spells.png" id="2_oty7k"]
 [ext_resource type="Script" uid="uid://buy6ntmxnesfq" path="res://Magic/WorldEffects/WindArea/WindArea.gd" id="3_oty7k"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_oty7k"]
+atlas = ExtResource("2_oty7k")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7y81s"]
+atlas = ExtResource("2_oty7k")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s81dj"]
+atlas = ExtResource("2_oty7k")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jatxm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oty7k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7y81s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s81dj")
+}],
+"loop": 1,
+"name": &"active",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ocryv"]
 size = Vector2(16, 16)
 
@@ -16,11 +45,12 @@ duration_timer = NodePath("Timer")
 wait_time = 5.0
 one_shot = true
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1105459908]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1745399196]
 texture_filter = 1
-texture = ExtResource("2_oty7k")
-region_enabled = true
-region_rect = Rect2(0, 0, 96, 96)
+sprite_frames = SubResource("SpriteFrames_jatxm")
+animation = &"active"
+autoplay = "active"
+frame_progress = 0.43024525
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=791356325]
 z_index = 100
