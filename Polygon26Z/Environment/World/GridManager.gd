@@ -5,18 +5,13 @@ signal pathfinding_changed
 @export var world_effects_container: Node
 @export var ground_layer: TileMapLayer
 @export var wall_layer: TileMapLayer
-var active_effects: Dictionary[Vector2i, WorldEffect]
+var active_effects: Dictionary[Vector2i, WorldEffect] = {}
 var environment_objects: Dictionary[Vector2i, EnvironmentObject] = {}
-var astar: AStarGrid2D
+var pathfinder := GridPathfinder.new()
 
 func _ready() -> void:
 	EventBus.world_effect_expired.connect(on_world_effect_expired)
 	active_effects.clear()
-	# removed initialize_astar() method - replaced it with update_astar_region(...) called by world_generator
-
-func _process(_delta: float) -> void:
-	pass
-
 
 func update_astar_region(center_chunk: Vector2i, chunk_size: int, load_radius: int) -> void:
 	if not ground_layer or not wall_layer:
@@ -26,30 +21,22 @@ func update_astar_region(center_chunk: Vector2i, chunk_size: int, load_radius: i
 	var size_in_cells: int = (load_radius * 2 + 1) * chunk_size
 	var new_region := Rect2i(min_cell, Vector2i(size_in_cells, size_in_cells))
 
-	if not astar:
-		astar = AStarGrid2D.new()
-		astar.cell_size = ground_layer.tile_set.tile_size
-		astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	pathfinder.configure_region(new_region, ground_layer.tile_set.tile_size)
 
-	astar.region = new_region
-	astar.update()
-
-	for x in range(astar.region.position.x, astar.region.end.x):
-		for y in range(astar.region.position.y, astar.region.end.y):
+	for x in range(new_region.position.x, new_region.end.x):
+		for y in range(new_region.position.y, new_region.end.y):
 			var cell := Vector2i(x, y)
 			if ground_layer.get_cell_source_id(cell) == -1 or wall_layer.get_cell_source_id(cell) != -1:
-				astar.set_point_solid(cell, true)
+				pathfinder.set_cell_solid(cell, true)
 
 	for coords in active_effects:
-		if astar.is_in_boundsv(coords):
-			var effect: WorldEffect = active_effects[coords]
-			if is_effect_blocking(effect):
-				astar.set_point_solid(coords, true)
+		if is_effect_blocking(active_effects[coords]):
+			pathfinder.set_cell_solid(coords, true)
 
 	for coords in environment_objects:
-		if astar.is_in_boundsv(coords) and is_environment_object_blocking(coords):
-			astar.set_point_solid(coords, true)
-	
+		if is_environment_object_blocking(coords):
+			pathfinder.set_cell_solid(coords, true)
+
 	pathfinding_changed.emit()
 
 func is_environment_object_blocking(cell: Vector2i) -> bool:
@@ -64,13 +51,10 @@ func is_effect_blocking(effect: WorldEffect) -> bool:
 	return effect != null and effect.data != null and effect.data.blocks_movement
 
 func set_cell_solid(cell: Vector2i, solid: bool) -> void:
-	if astar and astar.is_in_boundsv(cell):
-		astar.set_point_solid(cell, solid)
+	pathfinder.set_cell_solid(cell, solid)
 
 func is_cell_walkable(cell: Vector2i) -> bool:
-	if not astar or not astar.is_in_boundsv(cell):
-		return false
-	return not astar.is_point_solid(cell)
+	return pathfinder.is_cell_walkable(cell)
 
 func world_to_grid(world_pos: Vector2) -> Vector2i:
 	if not ground_layer:
@@ -87,63 +71,25 @@ func get_footprint_center_world(origin_cell: Vector2i, footprint: Vector2i) -> V
 	var bottom_right: Vector2 = grid_to_world(origin_cell + footprint - Vector2i.ONE)
 	return (top_left + bottom_right) * 0.5
 
-func get_closest_walkable_neighbor(target_cell: Vector2i, origin_cell: Vector2i) -> Vector2i:
-	var neighbors: Array[Vector2i] = [
-		target_cell + Vector2i.UP,
-		target_cell + Vector2i.DOWN,
-		target_cell + Vector2i.LEFT,
-		target_cell + Vector2i.RIGHT,
-		target_cell + Vector2i(-1, -1),
-		target_cell + Vector2i(1, -1),
-		target_cell + Vector2i(-1, 1),
-		target_cell + Vector2i(1, 1)
-	]
-	var best_cell: Vector2i = Vector2i(-999999, -999999)
-	var min_dist: float = INF
-	for n in neighbors:
-		if is_cell_walkable(n):
-			var dist = n.distance_squared_to(origin_cell)
-			if dist < min_dist:
-				min_dist = dist
-				best_cell = n
-	return best_cell
-
 func get_path_world(from_pos: Vector2, to_pos: Vector2) -> PackedVector2Array:
-	if not astar or not ground_layer:
+	if not pathfinder.is_ready() or not ground_layer:
 		return PackedVector2Array()
-	
+
 	var from_cell: Vector2i = world_to_grid(from_pos)
 	var to_cell: Vector2i = world_to_grid(to_pos)
-	
-	if not astar.is_in_boundsv(from_cell):
+	var target_is_walkable: bool = pathfinder.is_cell_walkable(to_cell)
+
+	var cell_path: Array[Vector2i] = pathfinder.get_cell_path(from_cell, to_cell)
+	if cell_path.is_empty():
 		return PackedVector2Array()
-	
-	if astar.is_point_solid(from_cell):
-		from_cell = get_closest_walkable_neighbor(from_cell, to_cell)
-		if from_cell == Vector2i(-999999, -999999):
-			return PackedVector2Array()
-	
-	var target_is_walkable: bool = is_cell_walkable(to_cell)
-	if not target_is_walkable:
-		to_cell = get_closest_walkable_neighbor(to_cell, from_cell)
-		if to_cell == Vector2i(-999999, -999999):
-			return PackedVector2Array()
-	
-	var id_path: Array[Vector2i] = astar.get_id_path(from_cell, to_cell)
-	if id_path.is_empty():
-		return PackedVector2Array()
-	
-	# Skip the first tile if the agent is already inside it so the agent moves towards the NEXT tile
-	if id_path.size() > 1 and from_cell == world_to_grid(from_pos):
-		id_path.remove_at(0)
-	
-	var world_path: PackedVector2Array = PackedVector2Array()
-	for cell in id_path:
+
+	var world_path := PackedVector2Array()
+	for cell in cell_path:
 		world_path.append(grid_to_world(cell))
-	
-	if target_is_walkable and world_path.size() > 0:
+
+	if target_is_walkable:
 		world_path[world_path.size() - 1] = to_pos
-		
+
 	return world_path
 
 func get_tile_effect(grid_coords: Vector2i) -> WorldEffect:
