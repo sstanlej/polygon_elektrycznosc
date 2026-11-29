@@ -5,12 +5,22 @@
 [ext_resource type="Script" uid="uid://djcrd871prfvr" path="res://Entities/Enemies/Enemy_test/Scripts/EnemyMovementController.gd" id="3_6e2ki"]
 [ext_resource type="Script" uid="uid://bdlqcd67yqw8a" path="res://Entities/Common/Scripts/HealthComponent.gd" id="3_v6g5f"]
 [ext_resource type="Script" uid="uid://xy7y1i3ihpty" path="res://Entities/Common/Scripts/StatusEffectsComponent.gd" id="5_6e2ki"]
+[ext_resource type="Script" uid="uid://nwy74l1yyaav" path="res://Entities/Common/Scripts/Hurtbox.gd" id="6_3ql2r"]
+[ext_resource type="Script" uid="uid://cuxqno4mamf4f" path="res://Entities/Common/Scripts/Hitbox.gd" id="7_uhp4y"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6e2ki"]
 radius = 18.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_jatxm"]
+radius = 61.073727
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3rwty"]
+radius = 67.0
+
 [node name="Enemy_test" type="CharacterBody2D" unique_id=391801368 node_paths=PackedStringArray("health_bar", "health_component", "movement_controller", "status_effects_component", "sprite")]
 z_index = 10
+collision_layer = 4
+collision_mask = 5
 script = ExtResource("1_pq40t")
 health_bar = NodePath("HealthBar")
 health_component = NodePath("HealthComponent")
@@ -26,7 +36,7 @@ texture = ExtResource("2_v6g5f")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=2010636742]
 script = ExtResource("3_v6g5f")
-max_health = 50
+max_health = 20
 metadata/_custom_type_script = "uid://bdlqcd67yqw8a"
 
 [node name="MovementController" type="Node" parent="." unique_id=1522177853]
@@ -40,10 +50,10 @@ metadata/_custom_type_script = "uid://xy7y1i3ihpty"
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=50529330]
 modulate = Color(0, 1, 0, 1)
-offset_left = -79.0
-offset_top = -241.0
-offset_right = 79.0
-offset_bottom = -218.0
+offset_left = -80.0
+offset_top = -156.0
+offset_right = 78.0
+offset_bottom = -133.0
 value = 50.0
 show_percentage = false
 
@@ -51,3 +61,24 @@ show_percentage = false
 shape = SubResource("CircleShape2D_6e2ki")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=751255406]
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1238642671]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_3ql2r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=307077453]
+position = Vector2(-4, -37)
+shape = SubResource("CircleShape2D_jatxm")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1120561055]
+collision_layer = 32
+collision_mask = 8
+script = ExtResource("7_uhp4y")
+target_knockback = 1000.0
+self_knockback = 1000.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=817141668]
+position = Vector2(-4, -37)
+shape = SubResource("CircleShape2D_3rwty")

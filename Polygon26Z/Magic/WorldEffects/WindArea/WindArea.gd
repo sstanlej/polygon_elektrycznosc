@@ -6,12 +6,15 @@ var is_triggered: bool = false
 func _physics_process(_delta: float) -> void:
 	pass
 
-func _on_body_entered(body: Node2D) -> void:
-	var creature := body as Creature
-	if not creature or is_triggered:
+func _on_area_entered(area: Area2D) -> void:
+	var hurtbox := area as Hurtbox
+	if not hurtbox or not hurtbox.creature or is_triggered:
 		return
+
+	var creature: Creature = hurtbox.creature
 	is_triggered = true
-	bodies_inside.append(creature)
+
+	creatures_inside.append(creature)
 	apply_effects(creature)
 	if creature.movement_controller:
 		var dir: Vector2 = [Vector2.UP, Vector2.DOWN, Vector2.RIGHT, Vector2.LEFT].pick_random()
@@ -19,8 +22,3 @@ func _on_body_entered(body: Node2D) -> void:
 	var world_effect := get_parent() as WorldEffect
 	if world_effect:
 		world_effect.expire()
-
-
-func _on_body_exited(body: Node2D) -> void:
-	if body in bodies_inside:
-		bodies_inside.erase(body)
