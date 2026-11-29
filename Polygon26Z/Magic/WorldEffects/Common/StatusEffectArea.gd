@@ -29,6 +29,11 @@ func _physics_process(delta: float) -> void:
 	if creatures_inside.is_empty():
 		set_physics_process(false)
 
+func disable() -> void:
+	set_deferred("monitoring", false)
+	creatures_inside.clear()
+	set_physics_process(false)
+
 func apply_effects(creature: Creature) -> void:
 	if not creature or not creature.status_effects_component:
 		return
