@@ -22,10 +22,10 @@ func _ready() -> void:
 	if animated_sprite:
 		if not animated_sprite.animation_finished.is_connected(_on_animated_sprite_2d_animation_finished):
 			animated_sprite.animation_finished.connect(_on_animated_sprite_2d_animation_finished)
-		if _has_animation(&"spawn"):
-			animated_sprite.play(&"spawn")
-		elif _has_animation(&"active"):
-			animated_sprite.play(&"active")
+		if _has_animation("spawn"):
+			animated_sprite.play("spawn")
+		elif _has_animation("active"):
+			animated_sprite.play("active")
 
 func _process(_delta: float) -> void:
 	if progress_bar and duration_timer:
@@ -57,8 +57,8 @@ func expire() -> void:
 
 	EventBus.world_effect_expired.emit(self, grid_coords)
 
-	if _has_animation(&"expire"):
-		animated_sprite.play(&"expire")
+	if _has_animation("expire"):
+		animated_sprite.play("expire")
 	else:
 		queue_free()
 
@@ -83,8 +83,8 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 	if not animated_sprite:
 		return
 	match animated_sprite.animation:
-		&"spawn":
-			if _has_animation(&"active"):
-				animated_sprite.play(&"active")
-		&"expire":
+		"spawn":
+			if _has_animation("active"):
+				animated_sprite.play("active")
+		"expire":
 			queue_free()
