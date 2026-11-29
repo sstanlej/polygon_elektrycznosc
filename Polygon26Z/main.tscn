@@ -50,7 +50,7 @@ tile_set = SubResource("TileSet_jatxm")
 rendering_quadrant_size = 96
 physics_quadrant_size = 96
 
-[node name="OverlayLayer" type="TileMapLayer" parent="." unique_id=387014998 groups=["GroundLayer"]]
+[node name="OverlayLayer" type="TileMapLayer" parent="." unique_id=387014998]
 tile_set = SubResource("TileSet_jatxm")
 rendering_quadrant_size = 96
 physics_quadrant_size = 96

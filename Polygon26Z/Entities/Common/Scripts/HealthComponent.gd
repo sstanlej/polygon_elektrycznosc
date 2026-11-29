@@ -1,33 +1,40 @@
 class_name HealthComponent extends Node
 
-@onready var body: CharacterBody2D = get_parent()
-@export var max_health: int = 5
 signal health_initialized(max_health: int)
 signal health_changed(current_health: int, max_health: int)
+signal died
+
+@export var max_health: int = 5
+
+@onready var body: Node = get_parent()
 
 var health: int
 
 func _ready() -> void:
 	health = max_health
-	call_deferred("emit_health")
+	_emit_initial_health.call_deferred()
 
 func take_damage(amount: int) -> void:
-	health -= amount
+	if amount <= 0 or health <= 0:
+		return
+
+	health = maxi(0, health - amount)
 	health_changed.emit(health, max_health)
-	if health <= 0:
+
+	if health == 0:
 		die()
 
 func heal(amount: int) -> void:
-	if health >= max_health:
+	if amount <= 0 or health <= 0 or health >= max_health:
 		return
-	if health + amount >= max_health:
-		health = max_health
-	else:
-		health += amount
+
+	health = mini(max_health, health + amount)
 	health_changed.emit(health, max_health)
 
 func die() -> void:
-	body.queue_free()
+	died.emit()
+	if body:
+		body.queue_free()
 
-func emit_health() -> void:
+func _emit_initial_health() -> void:
 	health_initialized.emit(max_health)
