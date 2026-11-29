@@ -1,22 +1,16 @@
 class_name PlayerHealthComponent extends HealthComponent
 
 func _ready() -> void:
+	health_initialized.connect(_on_health_initialized)
+	health_changed.connect(_on_health_changed)
+	died.connect(_on_died)
 	super._ready()
-	call_deferred("_emit_initial_health")
 
-func take_damage(amount: int) -> void:
-	health -= amount
-	EventBus.player_health_changed.emit(health, max_health)
-	if health <= 0:
-		die()
+func _on_health_initialized(max_hp: int) -> void:
+	EventBus.player_health_changed.emit(health, max_hp)
 
-func heal(amount: int) -> void:
-	super.heal(amount)
-	EventBus.player_health_changed.emit(health, max_health)
+func _on_health_changed(current_hp: int, max_hp: int) -> void:
+	EventBus.player_health_changed.emit(current_hp, max_hp)
 
-func die() -> void:
+func _on_died() -> void:
 	EventBus.player_died.emit()
-	super.die()
-
-func _emit_initial_health() -> void:
-	EventBus.player_health_changed.emit(health, max_health)
