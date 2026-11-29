@@ -1,7 +1,6 @@
 class_name Enemy_test extends Creature
 
 @export var health_bar: ProgressBar
-@export var health_component: HealthComponent
 
 func _ready() -> void:
 	if health_component:

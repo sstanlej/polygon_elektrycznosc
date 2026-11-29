@@ -61,13 +61,7 @@ func is_cell_blocking_spells(cell: Vector2i) -> bool:
 	return env_obj != null and env_obj.blocks_spells
 
 func is_effect_blocking(effect: WorldEffect) -> bool:
-	if not effect:
-		return false
-	if effect.blocks_movement:
-		return true
-	if effect.has_node("StaticBody2D"):
-		return true
-	return false
+	return effect != null and effect.blocks_movement
 
 func set_cell_solid(cell: Vector2i, solid: bool) -> void:
 	if astar and astar.is_in_boundsv(cell):

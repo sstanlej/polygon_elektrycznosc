@@ -6,15 +6,15 @@ class_name BaseMovementController extends Node
 		_update_current_speed()
 @export var knockback_friction: float = 3000.0
 
-@onready var body: CharacterBody2D = get_parent()
-@onready var effects_component: StatusEffectsComponent = body.get_node_or_null("StatusEffectsComponent")
+@onready var body: Creature = get_parent() as Creature
 
 var external_velocity: Vector2 = Vector2.ZERO
 var current_speed: float = base_movement_speed
 var _speed_multiplier: float = 1.0
 
 func _ready() -> void:
-	if effects_component:
+	if body and body.status_effects_component:
+		var effects_component: StatusEffectsComponent = body.status_effects_component
 		_speed_multiplier = effects_component.get_stat_multiplier(StatusEffectsComponent.StatType.MOVEMENT_SPEED)
 		effects_component.stat_multiplier_changed.connect(_on_stat_multiplier_changed)
 	_update_current_speed()

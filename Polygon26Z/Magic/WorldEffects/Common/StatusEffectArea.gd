@@ -30,12 +30,12 @@ func _physics_process(delta: float) -> void:
 		set_physics_process(false)
 
 func apply_effects(body: Node2D) -> void:
-	var effects_component := body.get_node_or_null("StatusEffectsComponent") as StatusEffectsComponent
-	if not effects_component:
+	var creature := body as Creature
+	if not creature or not creature.status_effects_component:
 		return
 	for effect_data in effects:
 		if effect_data:
-			effects_component.add_effect(effect_data)
+			creature.status_effects_component.add_effect(effect_data)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is not Creature:

@@ -77,9 +77,14 @@ _data = {
 &"Walk": SubResource("Animation_xr8lj")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=584494599 groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=584494599 node_paths=PackedStringArray("health_component", "movement_controller", "status_effects_component", "sprite", "animation_player") groups=["Player"]]
 z_index = 10
 script = ExtResource("1_lu8i8")
+health_component = NodePath("HealthComponent")
+movement_controller = NodePath("MovementController")
+status_effects_component = NodePath("StatusEffectsComponent")
+sprite = NodePath("Sprite2D")
+animation_player = NodePath("AnimationPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1476062981]
 scale = Vector2(0.75, 0.75)
