@@ -113,7 +113,7 @@ texture = ExtResource("5_ap3xn")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=357670655]
 script = ExtResource("4_tekja")
-max_health = 100
+max_health = 10
 
 [node name="OrbsComponent" type="Node2D" parent="." unique_id=1705834887 node_paths=PackedStringArray("slots_container", "orb_generation_timer", "orb_generation_bar", "orb_cast_timer")]
 z_index = 20

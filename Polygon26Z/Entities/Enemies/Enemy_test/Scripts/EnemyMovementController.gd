@@ -27,15 +27,20 @@ func _ready() -> void:
 func on_pathfinding_changed() -> void:
 	recalculate_path()
 
+func _has_valid_player() -> bool:
+	if not is_instance_valid(player):
+		player = get_tree().get_first_node_in_group("Player") as Player
+	return is_instance_valid(player) and not player.is_queued_for_deletion()
+
 func recalculate_path() -> void:
-	if not player:
-		player = get_tree().get_first_node_in_group("Player")
-	if not grid_manager:
+	if not is_instance_valid(grid_manager):
 		grid_manager = get_tree().get_first_node_in_group("GridManager")
 		if grid_manager and not grid_manager.pathfinding_changed.is_connected(on_pathfinding_changed):
 			grid_manager.pathfinding_changed.connect(on_pathfinding_changed)
 
-	if not player or not body or not grid_manager:
+	if not _has_valid_player() or not body or not grid_manager:
+		current_path.clear()
+		current_path_index = 0
 		return
 
 	last_player_grid_cell = grid_manager.world_to_grid(player.global_position)
@@ -67,11 +72,23 @@ func advance_to_next_active_waypoint() -> void:
 		break
 
 func _physics_process(delta: float) -> void:
-	if not player:
-		player = get_tree().get_first_node_in_group("Player")
 	if not body:
 		return
 
+	var movement_speed: float = get_current_speed()
+	if not _has_valid_player():
+		current_path.clear()
+		current_path_index = 0
+		internal_velocity = internal_velocity.move_toward(Vector2.ZERO, movement_speed * 10.0 * delta)
+	else:
+		_update_chase_velocity(delta, movement_speed)
+
+	body.velocity = internal_velocity + external_velocity
+	body.move_and_slide()
+
+	super(delta)
+
+func _update_chase_velocity(delta: float, movement_speed: float) -> void:
 	path_update_timer += delta
 	var should_update: bool = false
 	if path_update_timer >= path_update_interval:
@@ -85,27 +102,20 @@ func _physics_process(delta: float) -> void:
 	if should_update or current_path.is_empty():
 		recalculate_path()
 
-	var movement_speed: float = get_current_speed()
-	var dist_to_player: float = body.global_position.distance_to(player.global_position) if player else INF
-
+	var dist_to_player: float = body.global_position.distance_to(player.global_position)
 	if dist_to_player <= target_desired_distance:
 		internal_velocity = internal_velocity.move_toward(Vector2.ZERO, movement_speed * 10.0 * delta)
+		return
+
+	advance_to_next_active_waypoint()
+
+	if current_path_index < current_path.size():
+		var target_position: Vector2 = current_path[current_path_index]
+		if current_path_index == current_path.size() - 1:
+			target_position = player.global_position
+
+		var direction: Vector2 = (target_position - body.global_position).normalized()
+		var target_velocity: Vector2 = direction * movement_speed
+		internal_velocity = internal_velocity.lerp(target_velocity, 15.0 * delta)
 	else:
-		advance_to_next_active_waypoint()
-
-		if current_path_index < current_path.size():
-			var target_position: Vector2 = current_path[current_path_index]
-
-			if current_path_index == current_path.size() - 1:
-				target_position = player.global_position
-
-			var direction: Vector2 = (target_position - body.global_position).normalized()
-			var target_velocity: Vector2 = direction * movement_speed
-			internal_velocity = internal_velocity.lerp(target_velocity, 15.0 * delta)
-		else:
-			internal_velocity = internal_velocity.move_toward(Vector2.ZERO, movement_speed * 10.0 * delta)
-
-	body.velocity = internal_velocity + external_velocity
-	body.move_and_slide()
-
-	super(delta)
+		internal_velocity = internal_velocity.move_toward(Vector2.ZERO, movement_speed * 10.0 * delta)
