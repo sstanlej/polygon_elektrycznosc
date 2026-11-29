@@ -191,8 +191,7 @@ func try_mix_effects(new_effect_scene: PackedScene, grid_coords: Vector2i) -> bo
 
 func on_world_effect_casted(effect_scene: PackedScene, grid_coords: Vector2i) -> void:
 	var effect_instance = effect_scene.instantiate() as WorldEffect
-	var spawn_coords: Vector2 = ground_layer.map_to_local(grid_coords)
-	effect_instance.global_position = spawn_coords
+	effect_instance.global_position = grid_to_world(grid_coords)
 	effect_instance.set_grid_coords(grid_coords)
 	world_effects_container.add_child(effect_instance)
 	active_effects.set(grid_coords, effect_instance)
