@@ -3,6 +3,7 @@ class_name EnemyMovementController extends BaseMovementController
 @export var waypoint_desired_distance: float = 40.0
 @export var target_desired_distance: float = 40.0
 @export var path_update_interval: float = 0.4
+@export var sprite_faces_right: bool = true
 
 var player: Player
 var grid_manager: GridManager
@@ -85,6 +86,10 @@ func _physics_process(delta: float) -> void:
 
 	body.velocity = internal_velocity + external_velocity
 	body.move_and_slide()
+
+	if absf(internal_velocity.x) > 1.0:
+		var moving_left: bool = internal_velocity.x < 0.0
+		body.set_sprite_flip_h(moving_left if sprite_faces_right else not moving_left)
 
 	super(delta)
 
