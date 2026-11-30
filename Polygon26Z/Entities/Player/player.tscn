@@ -81,6 +81,7 @@ _data = {
 
 [node name="Player" type="CharacterBody2D" unique_id=584494599 node_paths=PackedStringArray("health_component", "movement_controller", "status_effects_component", "sprite", "animation_player") groups=["Player"]]
 z_index = 10
+position = Vector2(-1, -52)
 collision_layer = 2
 script = ExtResource("1_lu8i8")
 health_component = NodePath("HealthComponent")

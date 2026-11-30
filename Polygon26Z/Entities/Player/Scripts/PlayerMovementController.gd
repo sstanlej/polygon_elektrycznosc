@@ -12,8 +12,8 @@ func _physics_process(delta: float) -> void:
 	
 	super(delta)
 	
-	if body.sprite and input_direction.x != 0:
-		body.sprite.flip_h = input_direction.x > 0
+	if input_direction.x != 0:
+		body.set_sprite_flip_h(input_direction.x > 0)
 		
 	if body.animation_player:
 		if input_direction == Vector2.ZERO:
