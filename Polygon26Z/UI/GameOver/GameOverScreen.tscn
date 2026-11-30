@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bd2fujg0h7iqg"]
+
+[ext_resource type="Script" uid="uid://b7r4roqllrgqw" path="res://UI/GameOver/GameOverScreen.gd" id="1_pwe3l"]
+
+[node name="GameOverScreen" type="Control" unique_id=571773421 node_paths=PackedStringArray("menu_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pwe3l")
+main_menu_scene_path = "uid://3nnrpbc6pv46"
+menu_button = NodePath("CenterContainer/VBoxContainer/Button")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=256437551]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.27450982)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=531966670]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1309028191]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=226984098]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "BACK TO MENU"
