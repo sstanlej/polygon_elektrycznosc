@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://ck4iog3a1mq1d" path="res://Environment/World/EnvironmentSpawnRule.gd" id="7_spawn_rule_script"]
 [ext_resource type="Resource" uid="uid://cybj081eurua1" path="res://Environment/World/Resources/SmallRocksSpawnRule.tres" id="8_small_rocks_rule"]
 [ext_resource type="Resource" uid="uid://cn45sfhhv6ebf" path="res://Environment/World/Resources/BushesSpawnRule.tres" id="9_efxa6"]
+[ext_resource type="Script" uid="uid://bjuhysscuqerk" path="res://Entities/Enemies/EnemySpawner.gd" id="10_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://bd2fujg0h7iqg" path="res://UI/GameOver/GameOverScreen.tscn" id="12_5vvyt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_272bh"]
@@ -70,12 +71,6 @@ y_sort_enabled = true
 
 [node name="Player" parent="EntitiesYSort" unique_id=584494599 instance=ExtResource("2_lquwl")]
 
-[node name="BasicRobot2" parent="EntitiesYSort" unique_id=391801368 instance=ExtResource("5_lquwl")]
-position = Vector2(1144, 214)
-
-[node name="BasicRobot" parent="EntitiesYSort" unique_id=1210301955 instance=ExtResource("5_lquwl")]
-position = Vector2(308, 191)
-
 [node name="GridManager" type="Node" parent="." unique_id=1187285640 node_paths=PackedStringArray("world_effects_container", "ground_layer", "wall_layer") groups=["GridManager"]]
 script = ExtResource("1_272bh")
 world_effects_container = NodePath("../WorldEffectsContainer")
@@ -90,6 +85,13 @@ grid_manager = NodePath("../GridManager")
 entities_container = NodePath("../EntitiesYSort")
 chunk_size = 16
 spawn_rules = Array[ExtResource("7_spawn_rule_script")]([ExtResource("8_small_rocks_rule"), ExtResource("9_efxa6")])
+
+[node name="EnemySpawner" type="Node" parent="." unique_id=833475526 node_paths=PackedStringArray("grid_manager", "entities_container")]
+script = ExtResource("10_c6i3y")
+grid_manager = NodePath("../GridManager")
+entities_container = NodePath("../EntitiesYSort")
+enemy_scenes = Array[PackedScene]([ExtResource("5_lquwl")])
+metadata/_custom_type_script = "uid://bjuhysscuqerk"
 
 [node name="CameraFrame" type="Node2D" parent="." unique_id=475805083]
 script = ExtResource("6_7mycd")
