@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://b1p2nqpfy8bj0" path="res://Entities/Enemies/Common/Enemy.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://bdlqcd67yqw8a" path="res://Entities/Common/Scripts/HealthComponent.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://xy7y1i3ihpty" path="res://Entities/Common/Scripts/StatusEffectsComponent.gd" id="3_status"]
+[ext_resource type="Script" uid="uid://nwy74l1yyaav" path="res://Entities/Common/Scripts/Hurtbox.gd" id="4_hurtbox"]
+
+[node name="EnemyBase" type="CharacterBody2D" unique_id=391801368 node_paths=PackedStringArray("health_bar", "health_component", "status_effects_component", "sprite")]
+z_index = 10
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_enemy")
+health_bar = NodePath("HealthBar")
+health_component = NodePath("HealthComponent")
+status_effects_component = NodePath("StatusEffectsComponent")
+sprite = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=989792734]
+texture_filter = 1
+
+[node name="HealthComponent" type="Node" parent="." unique_id=2010636742]
+script = ExtResource("2_health")
+metadata/_custom_type_script = "uid://bdlqcd67yqw8a"
+
+[node name="StatusEffectsComponent" type="Node" parent="." unique_id=688599582]
+script = ExtResource("3_status")
+metadata/_custom_type_script = "uid://xy7y1i3ihpty"
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=50529330]
+modulate = Color(0, 1, 0, 1)
+offset_left = -80.0
+offset_top = -156.0
+offset_right = 78.0
+offset_bottom = -133.0
+value = 50.0
+show_percentage = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1621643199]
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1238642671]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=307077453]

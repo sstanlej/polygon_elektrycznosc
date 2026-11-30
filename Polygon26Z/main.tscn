@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bthfcm46fsag3" path="res://Environment/Tilemap/Art/grid_background.png" id="2_7mycd"]
 [ext_resource type="PackedScene" uid="uid://5hry00xmy7l5" path="res://Entities/Player/player.tscn" id="2_lquwl"]
 [ext_resource type="Texture2D" uid="uid://c1c0vx2vcdo13" path="res://Environment/Tilemap/Art/grid_foreground.png" id="3_272bh"]
-[ext_resource type="PackedScene" uid="uid://bwitx4i55ulwk" path="res://Entities/Enemies/Enemy_test/EnemyTest.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" path="res://Entities/Enemies/BasicRobot/BasicRobot.tscn" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://de5fxv6harjul" path="res://Environment/World/WorldGenerator.gd" id="6_5vw27"]
 [ext_resource type="Script" uid="uid://cpfi0fp6j7d6r" path="res://Entities/Camera/Scripts/CameraMovement.gd" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://g57mubwyy04j" path="res://UI/GameOverlay/HUD/HUDManager.gd" id="6_272bh"]
@@ -69,10 +69,10 @@ y_sort_enabled = true
 
 [node name="Player" parent="EntitiesYSort" unique_id=584494599 instance=ExtResource("2_lquwl")]
 
-[node name="Enemy_test2" parent="EntitiesYSort" unique_id=391801368 instance=ExtResource("5_lquwl")]
+[node name="BasicRobot2" parent="EntitiesYSort" unique_id=391801368 instance=ExtResource("5_lquwl")]
 position = Vector2(1144, 214)
 
-[node name="Enemy_test" parent="EntitiesYSort" unique_id=1210301955 instance=ExtResource("5_lquwl")]
+[node name="BasicRobot" parent="EntitiesYSort" unique_id=1210301955 instance=ExtResource("5_lquwl")]
 position = Vector2(308, 191)
 
 [node name="GridManager" type="Node" parent="." unique_id=1187285640 node_paths=PackedStringArray("world_effects_container", "ground_layer", "wall_layer") groups=["GridManager"]]

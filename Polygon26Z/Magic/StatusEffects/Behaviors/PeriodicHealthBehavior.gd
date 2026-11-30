@@ -35,7 +35,7 @@ func _is_valid_target(target: Creature) -> bool:
 		TargetFilter.PLAYER_ONLY:
 			return target is Player
 		TargetFilter.ENEMY_ONLY:
-			return not (target is Player) # replace with Enemy when Enemy class is created
+			return target is Enemy
 	return false
 
 func _apply_health_change(target: Creature) -> void:
