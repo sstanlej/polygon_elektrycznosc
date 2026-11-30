@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://Entities/Enemies/Common/EnemyBase.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://Entities/Enemies/EnemyBase.tscn" id="1_base"]
 [ext_resource type="Texture2D" path="res://Entities/Enemies/BasicRobot/Art/robot.png" id="2_robot"]
-[ext_resource type="Script" uid="uid://bcqi7om1wb2nh" path="res://Entities/Enemies/Common/PathfindingMovementController.gd" id="3_move"]
-[ext_resource type="Script" uid="uid://cuxqno4mamf4f" path="res://Entities/Common/Scripts/Hitbox.gd" id="4_hitbox"]
+[ext_resource type="Script" uid="uid://bcqi7om1wb2nh" path="res://Entities/Enemies/PathfindingMovementController.gd" id="3_move"]
+[ext_resource type="Script" uid="uid://cuxqno4mamf4f" path="res://Components/Hitbox.gd" id="4_hitbox"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ikqu1"]
 atlas = ExtResource("2_robot")

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://wurt3bp8hy61"]
+
+[ext_resource type="Script" uid="uid://b8erljkv8vtuf" path="res://Environment/Objects/EnvironmentObject.gd" id="1_ttuqf"]
+[ext_resource type="Texture2D" uid="uid://ou6qwd1pvlsn" path="res://Environment/Art/environment.png" id="2_wjxv5"]
+[ext_resource type="Script" uid="uid://bnw7xuapbuuwd" path="res://Components/StatusEffectArea.gd" id="3_a31pr"]
+[ext_resource type="Script" uid="uid://btvt3hytq727s" path="res://Magic/StatusEffects/EffectData.gd" id="4_w6k1x"]
+[ext_resource type="Resource" uid="uid://0x3uns2hbn1g" path="res://Magic/StatusEffects/Resources/BushSlowEffect.tres" id="5_rwtg2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jatxm"]
+radius = 62.514
+
+[node name="BushBase" type="Node2D" unique_id=249408406]
+z_index = 20
+script = ExtResource("1_ttuqf")
+footprint_size = Vector2i(2, 2)
+blocks_movement = false
+metadata/_custom_type_script = "uid://b8erljkv8vtuf"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=773233451]
+texture = ExtResource("2_wjxv5")
+region_enabled = true
+region_rect = Rect2(864, 0, 192, 192)
+
+[node name="StatusEffectArea" type="Area2D" parent="." unique_id=1613957560]
+collision_layer = 0
+collision_mask = 24
+monitorable = false
+script = ExtResource("3_a31pr")
+effects = Array[ExtResource("4_w6k1x")]([ExtResource("5_rwtg2")])
+refresh_interval = 0.1
+metadata/_custom_type_script = "uid://bnw7xuapbuuwd"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StatusEffectArea" unique_id=71746372]
+shape = SubResource("CircleShape2D_jatxm")

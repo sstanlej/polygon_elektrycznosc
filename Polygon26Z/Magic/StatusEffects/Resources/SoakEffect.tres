@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dtgylfp0ifu68" path="res://Magic/StatusEffects/Behaviors/EffectBehavior.gd" id="1_8k0g6"]
 [ext_resource type="Script" uid="uid://bevpwc1vaxs2j" path="res://Magic/StatusEffects/Behaviors/PeriodicHealthBehavior.gd" id="2_6ubvh"]
 [ext_resource type="Script" uid="uid://nkkse5kds5mg" path="res://Magic/StatusEffects/Behaviors/StatModifierBehavior.gd" id="3_v0gcu"]
-[ext_resource type="Script" uid="uid://btvt3hytq727s" path="res://Magic/StatusEffects/Common/EffectData.gd" id="4_ijdgw"]
+[ext_resource type="Script" uid="uid://btvt3hytq727s" path="res://Magic/StatusEffects/EffectData.gd" id="4_ijdgw"]
 
 [sub_resource type="Resource" id="Resource_j1ts2"]
 script = ExtResource("2_6ubvh")
