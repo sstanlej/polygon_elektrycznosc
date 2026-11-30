@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://ck4iog3a1mq1d" path="res://Environment/World/EnvironmentSpawnRule.gd" id="7_spawn_rule_script"]
 [ext_resource type="Resource" uid="uid://cybj081eurua1" path="res://Environment/World/Resources/SmallRocksSpawnRule.tres" id="8_small_rocks_rule"]
 [ext_resource type="Resource" uid="uid://cn45sfhhv6ebf" path="res://Environment/World/Resources/BushesSpawnRule.tres" id="9_efxa6"]
+[ext_resource type="PackedScene" uid="uid://bd2fujg0h7iqg" path="res://UI/GameOver/GameOverScreen.tscn" id="12_5vvyt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_272bh"]
 texture = ExtResource("2_7mycd")
@@ -138,3 +139,5 @@ text = "999/999"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="GameOverScreen" parent="UILayer" unique_id=571773421 instance=ExtResource("12_5vvyt")]
