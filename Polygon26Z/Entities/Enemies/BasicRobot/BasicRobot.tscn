@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Entities/Enemies/Common/EnemyBase.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://Entities/Enemies/BasicRobot/Art/robot.png" id="2_robot"]
+[ext_resource type="Script" uid="uid://bcqi7om1wb2nh" path="res://Entities/Enemies/Common/PathfindingMovementController.gd" id="3_move"]
+[ext_resource type="Script" uid="uid://cuxqno4mamf4f" path="res://Entities/Common/Scripts/Hitbox.gd" id="4_hitbox"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikqu1"]
+atlas = ExtResource("2_robot")
+region = Rect2(0, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjd5i"]
+atlas = ExtResource("2_robot")
+region = Rect2(96, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6w0iw"]
+atlas = ExtResource("2_robot")
+region = Rect2(192, 96, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jatxm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikqu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjd5i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6w0iw")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6e2ki"]
+radius = 13.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uhp4y"]
+radius = 22.0
+height = 70.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ikqu1"]
+radius = 22.0
+height = 70.0
+
+[node name="BasicRobot" unique_id=391801368 node_paths=PackedStringArray("movement_controller") instance=ExtResource("1_base")]
+movement_controller = NodePath("MovementController")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=989792734]
+position = Vector2(-2, -32)
+sprite_frames = SubResource("SpriteFrames_jatxm")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="HealthComponent" parent="." index="1" unique_id=2010636742]
+max_health = 20
+
+[node name="CollisionShape2D" parent="." index="4" unique_id=1621643199]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_6e2ki")
+
+[node name="CollisionShape2D" parent="Hurtbox" parent_id_path=PackedInt32Array(1238642671) index="0" unique_id=307077453]
+position = Vector2(2, -27)
+shape = SubResource("CapsuleShape2D_uhp4y")
+
+[node name="MovementController" type="Node" parent="." unique_id=1522177853]
+script = ExtResource("3_move")
+target_desired_distance = 10.0
+base_movement_speed = 75.0
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1120561055]
+collision_layer = 32
+collision_mask = 8
+monitorable = false
+script = ExtResource("4_hitbox")
+target_knockback = 1000.0
+self_knockback = 1000.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=817141668]
+position = Vector2(2, -27)
+shape = SubResource("CapsuleShape2D_ikqu1")

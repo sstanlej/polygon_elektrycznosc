@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fmljvi4uf5i7"
-path="res://.godot/imported/big_meteor.png-03b43d41f00f6eb558b3e3f153ad8c7d.ctex"
+uid="uid://dk0x8mjovg736"
+path="res://.godot/imported/robot.png-13404511748283d7e6af150219c22c37.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Entities/Enemies/Enemy_test/Art/big_meteor.png"
-dest_files=["res://.godot/imported/big_meteor.png-03b43d41f00f6eb558b3e3f153ad8c7d.ctex"]
+source_file="res://Entities/Enemies/BasicRobot/Art/robot.png"
+dest_files=["res://.godot/imported/robot.png-13404511748283d7e6af150219c22c37.ctex"]
 
 [params]
 
