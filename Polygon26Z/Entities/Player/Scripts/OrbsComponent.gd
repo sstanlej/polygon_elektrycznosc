@@ -45,7 +45,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func try_cast_spell(is_primary: bool) -> void:
 	if not can_cast:
-		print("Can't cast, on cooldown!")
 		return
 
 	var current_orb: OrbData = get_current_orb()

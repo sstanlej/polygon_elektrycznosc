@@ -106,11 +106,9 @@ func try_cast_tile_effect(effect_data: WorldEffectData, grid_coords: Vector2i) -
 		return false
 	
 	if not get_ground_tile(grid_coords) or get_wall(grid_coords):
-		print("Cannot cast here: invalid ground or wall!")
 		return false
 		
 	if is_cell_blocking_spells(grid_coords):
-		print("Cannot cast here: blocked by environment object!")
 		return false
 	
 	var current_tile_effect: WorldEffect = get_tile_effect(grid_coords)
@@ -124,12 +122,9 @@ func try_mix_effects(new_effect_data: WorldEffectData, grid_coords: Vector2i) ->
 	var current_effect: WorldEffect = active_effects.get(grid_coords)
 	if not current_effect or not current_effect.data:
 		return false
-	print("Trying to place ", new_effect_data.display_name, " on ", current_effect.get_display_name())
 	if new_effect_data.id == current_effect.data.id:
-		print("Refreshing original effect!")
 		current_effect.restart()
 		return true
-	print("Mix failed")
 	return false
 
 func _spawn_world_effect(effect_data: WorldEffectData, grid_coords: Vector2i) -> void:
@@ -142,8 +137,6 @@ func _spawn_world_effect(effect_data: WorldEffectData, grid_coords: Vector2i) ->
 	if is_effect_blocking(effect_instance):
 		set_cell_solid(grid_coords, true)
 		pathfinding_changed.emit()
-		
-	print(effect_instance.get_display_name(), " spawned at ", grid_coords)
 
 func on_world_effect_expired(effect_instance: WorldEffect, grid_coords: Vector2i) -> void:
 	var was_blocking: bool = is_effect_blocking(effect_instance)
@@ -153,8 +146,6 @@ func on_world_effect_expired(effect_instance: WorldEffect, grid_coords: Vector2i
 	if was_blocking and not get_wall(grid_coords) and not is_environment_object_blocking(grid_coords):
 		set_cell_solid(grid_coords, false)
 		pathfinding_changed.emit()
-		
-	print(effect_instance.get_display_name(), " expired at ", grid_coords)
 
 
 func can_place_environment_object(origin_cell: Vector2i, footprint: Vector2i) -> bool:
