@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bwitx4i55ulwk"]
 
-[ext_resource type="Script" uid="uid://csd6gf0yaers2" path="res://Entities/Enemies/Enemy_test/Scripts/Enemy_test.gd" id="1_pq40t"]
+[ext_resource type="Script" path="res://Entities/Enemies/Common/Enemy.gd" id="1_pq40t"]
 [ext_resource type="Texture2D" uid="uid://bqhs2ynpinxw2" path="res://Entities/Enemies/Enemy_test/Art/robot.png" id="2_uhp4y"]
-[ext_resource type="Script" uid="uid://djcrd871prfvr" path="res://Entities/Enemies/Enemy_test/Scripts/EnemyMovementController.gd" id="3_6e2ki"]
+[ext_resource type="Script" path="res://Entities/Enemies/Common/PathfindingMovementController.gd" id="3_6e2ki"]
 [ext_resource type="Script" uid="uid://bdlqcd67yqw8a" path="res://Entities/Common/Scripts/HealthComponent.gd" id="3_v6g5f"]
 [ext_resource type="Script" uid="uid://xy7y1i3ihpty" path="res://Entities/Common/Scripts/StatusEffectsComponent.gd" id="5_6e2ki"]
 [ext_resource type="Script" uid="uid://nwy74l1yyaav" path="res://Entities/Common/Scripts/Hurtbox.gd" id="6_3ql2r"]

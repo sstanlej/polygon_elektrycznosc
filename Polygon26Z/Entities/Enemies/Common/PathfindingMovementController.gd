@@ -1,4 +1,4 @@
-class_name EnemyMovementController extends BaseMovementController
+class_name PathfindingMovementController extends BaseMovementController
 
 @export var waypoint_desired_distance: float = 40.0
 @export var target_desired_distance: float = 40.0
@@ -121,6 +121,6 @@ func _update_chase_velocity(delta: float) -> void:
 
 		var direction: Vector2 = (target_position - body.global_position).normalized()
 		var target_velocity: Vector2 = direction * current_speed
-		internal_velocity = internal_velocity.lerp(target_velocity, 15.0 * delta)
+		internal_velocity = internal_velocity.lerp(target_velocity, 1.0 - exp(-15.0 * delta))
 	else:
 		internal_velocity = internal_velocity.move_toward(Vector2.ZERO, current_speed * 10.0 * delta)
