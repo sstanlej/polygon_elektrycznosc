@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 [autoload]
 
 EventBus="*uid://bod0gg02n26c"
+MusicManager="*uid://chkrqieul1dq1"
 
 [display]
 

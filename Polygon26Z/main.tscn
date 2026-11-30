@@ -11,12 +11,6 @@
 [ext_resource type="Script" uid="uid://ck4iog3a1mq1d" path="res://Environment/World/EnvironmentSpawnRule.gd" id="7_spawn_rule_script"]
 [ext_resource type="Resource" uid="uid://cybj081eurua1" path="res://Environment/World/SpawnRules/SmallRocksSpawnRule.tres" id="8_small_rocks_rule"]
 [ext_resource type="Resource" uid="uid://cn45sfhhv6ebf" path="res://Environment/World/SpawnRules/BushesSpawnRule.tres" id="9_efxa6"]
-[ext_resource type="Script" uid="uid://05h2usdf75ya" path="res://Music/Scripts/MusicPlayer.gd" id="12_dg77c"]
-[ext_resource type="AudioStream" uid="uid://bnjlv6odfup1m" path="res://Music/Songs/FANTASY I.mp3" id="13_yaehf"]
-[ext_resource type="AudioStream" uid="uid://bowh2l4gvjmdg" path="res://Music/Songs/FANTASY II.mp3" id="14_074og"]
-[ext_resource type="AudioStream" uid="uid://bt8ih7uebj34" path="res://Music/Songs/MAGIC!!!.mp3" id="15_cegan"]
-[ext_resource type="AudioStream" uid="uid://cl021e5ed3ehr" path="res://Music/Songs/ROBOTS ATTACK.mp3" id="16_82xsv"]
-[ext_resource type="AudioStream" uid="uid://oi7x7swdbb0b" path="res://Music/Songs/WIZARD.mp3" id="17_getpj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_272bh"]
 texture = ExtResource("2_7mycd")
@@ -144,9 +138,3 @@ text = "999/999"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1267859324]
-script = ExtResource("12_dg77c")
-music_list = Array[AudioStream]([ExtResource("13_yaehf"), ExtResource("14_074og"), ExtResource("15_cegan"), ExtResource("16_82xsv"), ExtResource("17_getpj")])
-
-[connection signal="finished" from="MusicPlayer" to="MusicPlayer" method="change_song"]
