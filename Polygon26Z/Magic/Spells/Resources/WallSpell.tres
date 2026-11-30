@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="TileSpawnSpellData" format=3 uid="uid://bayccnat1e0lu"]
 
-[ext_resource type="Script" uid="uid://cioouoi3uxhrf" path="res://Magic/Spells/Common/TileSpawnSpellData.gd" id="1_j5fbm"]
+[ext_resource type="Script" uid="uid://cioouoi3uxhrf" path="res://Magic/Spells/TileSpawnSpellData.gd" id="1_j5fbm"]
 [ext_resource type="Resource" path="res://Magic/WorldEffects/Resources/EarthBlockData.tres" id="2_ajwkk"]
 
 [resource]

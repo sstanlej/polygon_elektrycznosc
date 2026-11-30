@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WorldEffectData" format=3]
 
-[ext_resource type="Script" path="res://Magic/WorldEffects/Common/WorldEffectData.gd" id="1_data"]
-[ext_resource type="PackedScene" uid="uid://cuukoxnbdho76" path="res://Magic/WorldEffects/WindArea/WindArea.tscn" id="2_scene"]
+[ext_resource type="Script" path="res://Magic/WorldEffects/WorldEffectData.gd" id="1_data"]
+[ext_resource type="PackedScene" uid="uid://cuukoxnbdho76" path="res://Magic/WorldEffects/Scenes/WindArea.tscn" id="2_scene"]
 
 [resource]
 script = ExtResource("1_data")

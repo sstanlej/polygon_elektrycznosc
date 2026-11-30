@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnvironmentSpawnRule" format=3 uid="uid://cybj081eurua1"]
+
+[ext_resource type="PackedScene" uid="uid://dh4rsp3mcbd3f" path="res://Environment/Objects/Rocks/SmallRock1.tscn" id="1_mcbqq"]
+[ext_resource type="Script" uid="uid://ck4iog3a1mq1d" path="res://Environment/World/EnvironmentSpawnRule.gd" id="1_rule"]
+[ext_resource type="PackedScene" uid="uid://bulsbf2hay2x2" path="res://Environment/Objects/Rocks/SmallRock2.tscn" id="2_v162y"]
+[ext_resource type="PackedScene" uid="uid://bo81ocqnsrr5g" path="res://Environment/Objects/Rocks/SmallRock3.tscn" id="3_a74k7"]
+
+[resource]
+script = ExtResource("1_rule")
+scenes = Array[PackedScene]([ExtResource("1_mcbqq"), ExtResource("2_v162y"), ExtResource("3_a74k7")])
+spawn_chance = 0.01

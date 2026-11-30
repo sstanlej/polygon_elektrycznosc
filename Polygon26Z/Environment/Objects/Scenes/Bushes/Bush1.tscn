@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://ilosjfj6ldxx"]
-
-[ext_resource type="PackedScene" uid="uid://wurt3bp8hy61" path="res://Environment/Objects/Scenes/Bushes/BushBase.tscn" id="1_or4f8"]
-
-[node name="Bush1" unique_id=249408406 instance=ExtResource("1_or4f8")]

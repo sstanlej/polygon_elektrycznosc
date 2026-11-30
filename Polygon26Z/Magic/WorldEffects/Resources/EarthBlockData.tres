@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WorldEffectData" format=3 uid="uid://uall5bh83qb1"]
 
-[ext_resource type="Script" uid="uid://dmqynp6pgf8px" path="res://Magic/WorldEffects/Common/WorldEffectData.gd" id="1_data"]
-[ext_resource type="PackedScene" uid="uid://b6bgjuelt8bng" path="res://Magic/WorldEffects/EarthBlock/EarthBlock.tscn" id="2_scene"]
+[ext_resource type="Script" uid="uid://dmqynp6pgf8px" path="res://Magic/WorldEffects/WorldEffectData.gd" id="1_data"]
+[ext_resource type="PackedScene" uid="uid://b6bgjuelt8bng" path="res://Magic/WorldEffects/Scenes/EarthBlock.tscn" id="2_scene"]
 
 [resource]
 script = ExtResource("1_data")

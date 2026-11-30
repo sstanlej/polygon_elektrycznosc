@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlowbackSpellData" format=3 uid="uid://cyvbrkdjiglbw"]
 
-[ext_resource type="Script" uid="uid://bkycj5g8etd0" path="res://Magic/Spells/Common/BlowbackSpellData.gd" id="1_jokyx"]
+[ext_resource type="Script" uid="uid://bkycj5g8etd0" path="res://Magic/Spells/BlowbackSpellData.gd" id="1_jokyx"]
 
 [resource]
 script = ExtResource("1_jokyx")
