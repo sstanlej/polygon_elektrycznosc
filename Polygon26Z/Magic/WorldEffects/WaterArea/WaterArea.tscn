@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://k2hdid4ew8ev"]
+
+[ext_resource type="PackedScene" uid="uid://c5n1ivdxcerf6" path="res://Magic/WorldEffects/Common/WorldEffect.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://d1g4nk0d2occb" path="res://Magic/WorldEffects/Art/spells.png" id="2_ylgu1"]
+[ext_resource type="Script" uid="uid://bnw7xuapbuuwd" path="res://Magic/WorldEffects/Common/StatusEffectArea.gd" id="3_ebeov"]
+[ext_resource type="Script" uid="uid://btvt3hytq727s" path="res://Magic/StatusEffects/Common/EffectData.gd" id="4_p7sky"]
+[ext_resource type="Resource" uid="uid://c1efuo8ndggj4" path="res://Magic/StatusEffects/Resources/SoakEffect.tres" id="5_x2fkt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ylgu1"]
+atlas = ExtResource("2_ylgu1")
+region = Rect2(480, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lqchp"]
+atlas = ExtResource("2_ylgu1")
+region = Rect2(384, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebeov"]
+atlas = ExtResource("2_ylgu1")
+region = Rect2(288, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7sky"]
+atlas = ExtResource("2_ylgu1")
+region = Rect2(192, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2fkt"]
+atlas = ExtResource("2_ylgu1")
+region = Rect2(96, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0hcu"]
+atlas = ExtResource("2_ylgu1")
+region = Rect2(0, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j8vvx"]
+atlas = ExtResource("2_ylgu1")
+region = Rect2(0, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4mc3"]
+atlas = ExtResource("2_ylgu1")
+region = Rect2(96, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8mlx"]
+atlas = ExtResource("2_ylgu1")
+region = Rect2(192, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqlyi"]
+atlas = ExtResource("2_ylgu1")
+region = Rect2(288, 384, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jatxm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ylgu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lqchp")
+}],
+"loop": 1,
+"name": &"active",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebeov")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7sky")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2fkt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0hcu")
+}],
+"loop": 0,
+"name": &"expire",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j8vvx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4mc3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8mlx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqlyi")
+}],
+"loop": 0,
+"name": &"spawn",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ocryv"]
+size = Vector2(96, 96)
+
+[node name="WaterArea" unique_id=789695149 instance=ExtResource("1_base")]
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=1777842762]
+sprite_frames = SubResource("SpriteFrames_jatxm")
+animation = &"spawn"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=834972383]
+collision_layer = 0
+collision_mask = 24
+monitorable = false
+script = ExtResource("3_ebeov")
+effects = Array[ExtResource("4_p7sky")]([ExtResource("5_x2fkt")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=886863528]
+shape = SubResource("RectangleShape2D_ocryv")

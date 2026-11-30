@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WorldEffectData" format=3 uid="uid://dxr4qc6xu8wbe"]
+
+[ext_resource type="Script" uid="uid://dmqynp6pgf8px" path="res://Magic/WorldEffects/Common/WorldEffectData.gd" id="1_data"]
+[ext_resource type="PackedScene" uid="uid://w4g1ix42w2fk" path="res://Magic/WorldEffects/FireArea/FireArea.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"fire_area"
+display_name = "Fire Area"
+element = 1
+duration = 10.0
+spreadable_by_wind = true
+scene = ExtResource("2_scene")

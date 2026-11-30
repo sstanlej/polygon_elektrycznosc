@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://chkrqieul1dq1"]
+
+[ext_resource type="Script" uid="uid://ce6w4m4fxojyk" path="res://Autoloads/MusicManager.gd" id="1_kiu0j"]
+[ext_resource type="AudioStream" uid="uid://oi7x7swdbb0b" path="res://Music/Songs/WIZARD.mp3" id="2_7drkj"]
+[ext_resource type="AudioStream" uid="uid://bt8ih7uebj34" path="res://Music/Songs/MAGIC!!!.mp3" id="3_pi7bq"]
+[ext_resource type="AudioStream" uid="uid://bnjlv6odfup1m" path="res://Music/Songs/FANTASY I.mp3" id="4_santq"]
+[ext_resource type="AudioStream" uid="uid://bowh2l4gvjmdg" path="res://Music/Songs/FANTASY II.mp3" id="5_diiv5"]
+[ext_resource type="AudioStream" uid="uid://cl021e5ed3ehr" path="res://Music/Songs/ROBOTS ATTACK.mp3" id="6_fw34r"]
+
+[node name="MusicManager" type="AudioStreamPlayer" unique_id=2100860668]
+script = ExtResource("1_kiu0j")
+default_playlist = Array[AudioStream]([ExtResource("2_7drkj"), ExtResource("3_pi7bq"), ExtResource("4_santq"), ExtResource("5_diiv5"), ExtResource("6_fw34r")])
