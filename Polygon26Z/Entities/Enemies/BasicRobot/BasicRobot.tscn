@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b8kamrw1vudk3"]
 
 [ext_resource type="PackedScene" path="res://Entities/Enemies/EnemyBase.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://Entities/Enemies/BasicRobot/Art/robot.png" id="2_robot"]
+[ext_resource type="Texture2D" uid="uid://dk0x8mjovg736" path="res://Entities/Enemies/BasicRobot/Art/robot.png" id="2_robot"]
 [ext_resource type="Script" uid="uid://bcqi7om1wb2nh" path="res://Entities/Enemies/PathfindingMovementController.gd" id="3_move"]
 [ext_resource type="Script" uid="uid://cuxqno4mamf4f" path="res://Components/Hitbox.gd" id="4_hitbox"]
 
@@ -55,7 +55,7 @@ animation = &"walk"
 autoplay = "walk"
 
 [node name="HealthComponent" parent="." index="1" unique_id=2010636742]
-max_health = 20
+max_health = 10
 
 [node name="CollisionShape2D" parent="." index="4" unique_id=1621643199]
 position = Vector2(0, -2)
@@ -65,12 +65,12 @@ shape = SubResource("CircleShape2D_6e2ki")
 position = Vector2(2, -27)
 shape = SubResource("CapsuleShape2D_uhp4y")
 
-[node name="MovementController" type="Node" parent="." unique_id=1522177853]
+[node name="MovementController" type="Node" parent="." index="6" unique_id=1522177853]
 script = ExtResource("3_move")
 target_desired_distance = 10.0
 base_movement_speed = 75.0
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=1120561055]
+[node name="Hitbox" type="Area2D" parent="." index="7" unique_id=1120561055]
 collision_layer = 32
 collision_mask = 8
 monitorable = false
@@ -78,6 +78,6 @@ script = ExtResource("4_hitbox")
 target_knockback = 1000.0
 self_knockback = 1000.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=817141668]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" index="0" unique_id=817141668]
 position = Vector2(2, -27)
 shape = SubResource("CapsuleShape2D_ikqu1")
