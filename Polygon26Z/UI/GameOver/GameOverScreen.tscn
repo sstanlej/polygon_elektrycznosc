@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bd2fujg0h7iqg"]
 
 [ext_resource type="Script" uid="uid://b7r4roqllrgqw" path="res://UI/GameOver/GameOverScreen.gd" id="1_pwe3l"]
+[ext_resource type="FontFile" uid="uid://chslai78pji3k" path="res://Fonts/Pangolin-Regular.ttf" id="2_16i3q"]
 
 [node name="GameOverScreen" type="Control" unique_id=571773421 node_paths=PackedStringArray("menu_button")]
 visible = false
@@ -38,6 +39,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(500, 100)
 layout_mode = 2
 theme_override_colors/default_color = Color(0.510601, 0.12820154, 0.16027126, 1)
+theme_override_fonts/bold_font = ExtResource("2_16i3q")
 theme_override_font_sizes/normal_font_size = 50
 theme_override_font_sizes/bold_font_size = 75
 bbcode_enabled = true
@@ -49,5 +51,6 @@ vertical_alignment = 1
 [node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=226984098]
 custom_minimum_size = Vector2(400, 100)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_16i3q")
 theme_override_font_sizes/font_size = 50
 text = "BACK TO MENU"

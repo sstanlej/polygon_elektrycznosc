@@ -12,7 +12,9 @@
 [ext_resource type="Resource" uid="uid://cybj081eurua1" path="res://Environment/World/Resources/SmallRocksSpawnRule.tres" id="8_small_rocks_rule"]
 [ext_resource type="Resource" uid="uid://cn45sfhhv6ebf" path="res://Environment/World/Resources/BushesSpawnRule.tres" id="9_efxa6"]
 [ext_resource type="Script" uid="uid://bjuhysscuqerk" path="res://Entities/Enemies/EnemySpawner.gd" id="10_c6i3y"]
+[ext_resource type="Script" uid="uid://h1qsq7yto65w" path="res://Game/ScoreManager.gd" id="11_j4qnp"]
 [ext_resource type="PackedScene" uid="uid://bd2fujg0h7iqg" path="res://UI/GameOver/GameOverScreen.tscn" id="12_5vvyt"]
+[ext_resource type="FontFile" uid="uid://chslai78pji3k" path="res://Fonts/Pangolin-Regular.ttf" id="13_c2ibq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_272bh"]
 texture = ExtResource("2_7mycd")
@@ -93,14 +95,18 @@ entities_container = NodePath("../EntitiesYSort")
 enemy_scenes = Array[PackedScene]([ExtResource("5_lquwl")])
 metadata/_custom_type_script = "uid://bjuhysscuqerk"
 
+[node name="ScoreManager" type="Node" parent="." unique_id=726390278]
+script = ExtResource("11_j4qnp")
+
 [node name="CameraFrame" type="Node2D" parent="." unique_id=475805083]
 script = ExtResource("6_7mycd")
+follow_speed = 4.0
 
 [node name="Camera2D" type="Camera2D" parent="CameraFrame" unique_id=845850353]
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=643647969]
 
-[node name="HUD" type="Control" parent="UILayer" unique_id=641830553 node_paths=PackedStringArray("health_bar", "health_label")]
+[node name="HUD" type="Control" parent="UILayer" unique_id=641830553 node_paths=PackedStringArray("health_bar", "health_label", "score_label")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0
@@ -109,6 +115,7 @@ mouse_filter = 1
 script = ExtResource("6_272bh")
 health_bar = NodePath("HealthBar")
 health_label = NodePath("HealthBar/HealthLabel")
+score_label = NodePath("ScoreLabel")
 
 [node name="HealthBar" type="ProgressBar" parent="UILayer/HUD" unique_id=1218169336]
 layout_mode = 1
@@ -135,11 +142,27 @@ layout_mode = 0
 offset_right = 735.0
 offset_bottom = 54.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("13_c2ibq")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "999/999"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ScoreLabel" type="RichTextLabel" parent="UILayer/HUD" unique_id=163795936]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -602.0
+offset_bottom = 137.0
+grow_horizontal = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("13_c2ibq")
+theme_override_font_sizes/normal_font_size = 75
+text = "SCORE: 999"
+fit_content = true
+horizontal_alignment = 2
 
 [node name="GameOverScreen" parent="UILayer" unique_id=571773421 instance=ExtResource("12_5vvyt")]

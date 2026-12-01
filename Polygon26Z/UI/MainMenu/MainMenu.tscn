@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://3nnrpbc6pv46"]
 
 [ext_resource type="Script" uid="uid://cnrjb6qpjm6pq" path="res://UI/MainMenu/MainMenu.gd" id="1_8fkdr"]
+[ext_resource type="FontFile" uid="uid://chslai78pji3k" path="res://Fonts/Pangolin-Regular.ttf" id="2_fw0vt"]
 
 [node name="MainMenu" type="Control" unique_id=571773421 node_paths=PackedStringArray("start_button")]
 layout_mode = 3
@@ -37,6 +38,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(500, 100)
 layout_mode = 2
 theme_override_colors/default_color = Color(0.39114532, 0.39283186, 0.7124072, 1)
+theme_override_fonts/bold_font = ExtResource("2_fw0vt")
 theme_override_font_sizes/normal_font_size = 50
 theme_override_font_sizes/bold_font_size = 75
 bbcode_enabled = true
@@ -48,5 +50,6 @@ vertical_alignment = 1
 [node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=226984098]
 custom_minimum_size = Vector2(400, 100)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fw0vt")
 theme_override_font_sizes/font_size = 50
 text = "START GAME"
