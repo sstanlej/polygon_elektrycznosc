@@ -1,3 +1,4 @@
 # Godot 4+ specific ignores
 Polygon26Z/.godot/
 Polygon26Z/android/
+export_presets.cfg
